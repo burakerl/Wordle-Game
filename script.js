@@ -13002,10 +13002,6 @@ document.body.addEventListener("keydown", (event) => {
     }
   }
   function compareWords() {
-    if (row === 5) {
-      displayHint("You lost.", "red");
-      restartGame("You lost. Want to play again?");
-    }
     if (
       !guessList.includes(guessArray.join("")) &&
       !wordList.includes(guessArray.join(""))
@@ -13024,7 +13020,7 @@ document.body.addEventListener("keydown", (event) => {
         }
       }
       restartGame("You win. Want to play again?");
-    } 
+    }
     // SUCCESFUL GUESS // ROW ++ //
     else if (
       guessList.includes(guessArray.join("")) ||
@@ -13059,6 +13055,10 @@ document.body.addEventListener("keydown", (event) => {
         }
       }
       row++;
+      if (row === 6) {
+        displayHint("You lost.", "red");
+        restartGame("You lost. Want to play again?");
+      }
       guessArray = [];
     }
   }
